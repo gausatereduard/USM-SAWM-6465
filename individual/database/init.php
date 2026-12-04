@@ -18,8 +18,14 @@ try {
     }
     $db = database(true);
     $db->beginTransaction();
-    foreach (['schema', 'films'] as $script) {
-        $db->exec(file_get_contents(__DIR__ . '/' . $script . '.sql'));
+    $firstSetup = !$db->query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='films'")->fetchColumn();
+    $db->exec(file_get_contents(__DIR__ . '/schema.sql'));
+    if ($firstSetup) {
+        $db->exec(file_get_contents(__DIR__ . '/films.sql'));
+    }
+    $columns = array_column($db->query('PRAGMA table_info(films)')->fetchAll(), 'name');
+    if (!in_array('summary', $columns, true)) {
+        $db->exec("ALTER TABLE films ADD COLUMN summary TEXT NOT NULL DEFAULT ''");
     }
     $created = [];
     foreach (['viewer1' => 'user', 'viewer2' => 'user', 'admin' => 'admin'] as $login => $role) {

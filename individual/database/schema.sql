@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS films (
     original_title TEXT NOT NULL,
     release_year INTEGER NOT NULL,
     genre TEXT NOT NULL,
+    summary TEXT NOT NULL DEFAULT '',
     UNIQUE (original_title, release_year)
 );
 CREATE TABLE IF NOT EXISTS shelf_entries (
