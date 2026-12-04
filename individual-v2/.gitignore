@@ -1,0 +1,8 @@
+/var/
+/condition.txt
+*.sqlite
+*.sqlite-*
+*.log
+/.env
+/.env.*
+!/.env.example
